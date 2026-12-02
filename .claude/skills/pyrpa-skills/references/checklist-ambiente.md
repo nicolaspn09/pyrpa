@@ -22,7 +22,7 @@ Legenda: `[OK]` pronto · `[FALTA]` impede de seguir · `[AVISO]` não impede, m
 
 | # | Item | Como verificar | Se faltar |
 |---|---|---|---|
-| A1 | Python 3.11 ou superior | `python --version` | **Não instale por conta própria.** Explique ao usuário que precisa do Python 3.11+ (python.org ou o procedimento da empresa) e pare. |
+| A1 | Python 3.10 ou superior | `python --version` | **Não instale por conta própria.** Explique ao usuário que precisa do Python 3.10+ (python.org ou o procedimento da empresa) e pare. |
 | A2 | Ambiente virtual do projeto (`.venv`) | o script confere se está dentro de um venv | `python -m venv .venv`. Daí em diante, use `.venv\Scripts\python` (Windows) ou `.venv/bin/python` (Linux/macOS) em todos os comandos. |
 | A3 | `pip` funcionando | `python -m pip --version` | `python -m ensurepip --upgrade` |
 
@@ -30,7 +30,7 @@ Legenda: `[OK]` pronto · `[FALTA]` impede de seguir · `[AVISO]` não impede, m
 
 | # | Item | Como verificar | Se faltar |
 |---|---|---|---|
-| B1 | `pyrpa` instalado | `pyrpa --version` | Instale a partir do repositório do framework: `python -m pip install -e <pasta-do-repositorio-pyrpa>` (se já está clonado) ou `python -m pip install git+https://github.com/nicolaspn09/pyrpa.git` (exige acesso ao repositório; o login é feito pelo usuário na janela do Git, nunca no chat). O pyrpa não está no PyPI: não use `pip install pyrpa`. |
+| B1 | `pyrpa-framework` instalado | `pyrpa --version` | Instale pelo PyPI oficial: `python -m pip install pyrpa-framework` (ou a partir do repositório local: `python -m pip install -e <pasta-do-repositorio-pyrpa>`). **Atenção:** o pacote oficial no PyPI é `pyrpa-framework` — nunca use `pip install pyrpa` (pertence a outro projeto). Se tiver instalado errado antes, remova com `python -m pip uninstall pyrpa -y`. |
 | B2 | Versão do pyrpa conhecida | o script imprime a versão | Se for diferente de `0.1.0`, avise o usuário (a skill foi escrita para a 0.1.0). |
 | B3 | Núcleo: `typer`, `rich`, `pydantic>=2`, `pyyaml`, `jinja2`, `python-dotenv` | importação | `python -m pip install typer rich "pydantic>=2" pyyaml jinja2 python-dotenv` (normalmente já vem com o pyrpa). |
 
@@ -48,7 +48,7 @@ Legenda: `[OK]` pronto · `[FALTA]` impede de seguir · `[AVISO]` não impede, m
 | `email` | nenhum pacote (usa a biblioteca padrão) | , | Precisa de SMTP no `.env` (ver D). |
 | HTTP | nenhum pacote | , | |
 
-Dependências do projeto gerado: confira se `requirements.txt` do robô lista o que o pedido usa (o `init` já inclui pandas, openpyxl e pypdf; Playwright, Selenium e SQLAlchemy vêm comentados). Descomente ou acrescente **só o necessário**.
+Dependências do projeto gerado: ao instalar `pyrpa-framework`, todas as bibliotecas dos conectores já são instaladas automaticamente, e o `pyrpa init` / `pyrpa add` gera o `requirements.txt` do robô limpo e descomentado apenas com os módulos escolhidos.
 
 ### D. Projeto e configuração (`--projeto`)
 

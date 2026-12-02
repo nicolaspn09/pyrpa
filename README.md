@@ -4,7 +4,7 @@
 [![Architecture](https://img.shields.io/badge/architecture-Clean%20Architecture-brightgreen.svg)](#-arquitetura-gerada-nos-projetos-filhos)
 [![Validation](https://img.shields.io/badge/validation-Pydantic%20v2-purple.svg)](https://docs.pydantic.dev/latest/)
 [![CLI Framework](https://img.shields.io/badge/CLI-Typer%20%2B%20Rich-orange.svg)](https://typer.tiangolo.com/)
-[![Tests](https://img.shields.io/badge/tests-69%2F69%20passing-success.svg)](#-testes-e-qualidade)
+[![Tests](https://img.shields.io/badge/tests-74%2F74%20passing-success.svg)](#-testes-e-qualidade)
 [![License](https://img.shields.io/badge/license-MIT-informational.svg)](LICENSE)
 
 > **CLI Opinativa para Gestão de Projetos de Robotic Process Automation (RPA) em Python Corporativo com Clean Architecture e Orquestração Declarativa.**
@@ -131,7 +131,7 @@ Ao rodar `pyrpa init <nome_do_projeto>`, a árvore gerada segue o isolamento da 
 
 ## 🧪 Testes e Qualidade
 
-O framework possui **69 testes unitários e de integração** automatizados com `pytest`:
+O framework possui **74 testes unitários e de integração** automatizados com `pytest`:
 
 ```bash
 # Executar toda a suíte
@@ -143,6 +143,7 @@ pytest -v
 * `tests/unit/test_generator.py`, `test_modifier.py` & `test_installer.py` — Scaffolding Clean Architecture, inclusão modular e instalação automática de dependências.
 * `tests/unit/test_runner.py`, `test_compiler.py` & `test_contracts.py` — Execução com `.env`, compartilhamento de contexto e compilação Airflow.
 * `tests/unit/test_infrastructure.py`, `test_doctor.py`, `test_ai.py`, `test_pdf.py` & `test_queue.py` — Adaptadores de infraestrutura, diagnóstico SO/navegadores e fila transacional.
+* `tests/unit/test_skill_verificar_ambiente.py` — Checklist da skill `pyrpa-skills` (detecção de `pyrpa-framework`, colisão PyPI e Python 3.10+).
 
 ---
 

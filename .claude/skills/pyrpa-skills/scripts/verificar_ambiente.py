@@ -25,6 +25,7 @@ from pathlib import Path
 
 MODULOS_VALIDOS = {"web", "banco", "excel", "pdf", "ia", "email"}
 ENGINES_VALIDOS = {"playwright", "selenium", "undetected_chromedriver"}
+PACOTE_PYPI = "pyrpa-framework"
 REPO_PYRPA_GIT = "git+https://github.com/nicolaspn09/pyrpa.git"
 PIP = "python -m pip"
 
@@ -47,6 +48,17 @@ def versao_pacote(nome: str) -> str | None:
         return md.version(nome)
     except md.PackageNotFoundError:
         return None
+
+
+def versao_framework() -> tuple[str | None, str | None]:
+    """Identifica o pacote oficial pyrpa-framework (ou cópia editável legada válida)."""
+    v_oficial = versao_pacote(PACOTE_PYPI)
+    if v_oficial:
+        return v_oficial, PACOTE_PYPI
+    v_legado = versao_pacote("pyrpa")
+    if v_legado and tem_modulo("pyrpa.core.runner"):
+        return v_legado, "pyrpa"
+    return None, None
 
 
 def navegador_instalado(nome: str) -> bool:
@@ -99,11 +111,11 @@ def ler_env(arquivo: Path) -> dict[str, str]:
 def verificar_base() -> None:
     v = sys.version_info
     versao = f"{v.major}.{v.minor}.{v.micro}"
-    if v >= (3, 11):
-        add("A. Base", "Python 3.11 ou superior", "OK", f"Python {versao} em {sys.executable}")
+    if v >= (3, 10):
+        add("A. Base", "Python 3.10 ou superior", "OK", f"Python {versao} em {sys.executable}")
     else:
-        add("A. Base", "Python 3.11 ou superior", "FALTA", f"Python {versao}",
-            "Instalar Python 3.11+ (python.org ou procedimento da empresa). A skill não instala o Python.")
+        add("A. Base", "Python 3.10 ou superior", "FALTA", f"Python {versao}",
+            "Instalar Python 3.10+ (python.org ou procedimento da empresa). A skill não instala o Python.")
 
     em_venv = sys.prefix != getattr(sys, "base_prefix", sys.prefix)
     if em_venv:
@@ -120,10 +132,11 @@ def verificar_base() -> None:
 
 
 def verificar_framework() -> None:
-    v = versao_pacote("pyrpa")
+    v, dist_nome = versao_framework()
     caminho_cli = shutil.which("pyrpa")
     if v and tem_modulo("pyrpa"):
-        add("B. Framework", "pyrpa instalado", "OK", f"versão {v}" + (f", comando em {caminho_cli}" if caminho_cli else ""))
+        add("B. Framework", "pyrpa-framework instalado", "OK",
+            f"versão {v} ({dist_nome})" + (f", comando em {caminho_cli}" if caminho_cli else ""))
         if v != "0.1.0":
             add("B. Framework", "Versão do pyrpa conhecida pela skill", "AVISO",
                 f"A skill foi escrita para a 0.1.0 e aqui está a {v}. Comandos e contratos podem ter mudado.",
@@ -133,11 +146,16 @@ def verificar_framework() -> None:
         if not caminho_cli:
             add("B. Framework", "Comando `pyrpa` no PATH", "AVISO",
                 "O pacote está instalado, mas o comando não está no PATH deste ambiente.",
-                "Use `python -m pyrpa.cli ...` ou ative o ambiente virtual.")
+                "Use `python -m pyrpa ...` ou ative o ambiente virtual.")
+    elif versao_pacote("pyrpa") and not tem_modulo("pyrpa.core.runner"):
+        add("B. Framework", "pyrpa-framework instalado", "FALTA",
+            "Foi encontrado outro pacote de terceiros chamado 'pyrpa' no lugar do framework oficial.",
+            f"{PIP} uninstall pyrpa -y   e depois   {PIP} install {PACOTE_PYPI}")
     else:
-        add("B. Framework", "pyrpa instalado", "FALTA", "Pacote pyrpa não encontrado neste ambiente.",
-            f"{PIP} install -e <pasta-do-repositorio-pyrpa>   OU   {PIP} install {REPO_PYRPA_GIT}   "
-            "(o pyrpa não está no PyPI; o repositório exige login feito pelo usuário na janela do Git)")
+        add("B. Framework", "pyrpa-framework instalado", "FALTA",
+            f"Pacote {PACOTE_PYPI} não encontrado neste ambiente.",
+            f"{PIP} install {PACOTE_PYPI}   (ou via repositório local: {PIP} install -e <pasta-do-repositorio-pyrpa> "
+            f"ou {PIP} install {REPO_PYRPA_GIT})")
 
     if v and tem_modulo("pyrpa"):
         # A versão (0.1.0) é a mesma em cópias antigas e novas do framework: confira os recursos.
@@ -158,8 +176,8 @@ def verificar_framework() -> None:
         if ausentes:
             add("B. Framework", "pyrpa com os recursos esperados pela skill", "FALTA",
                 "O pyrpa instalado é uma cópia antiga: faltam " + "; ".join(ausentes) + ".",
-                "Atualizar o repositório do pyrpa (git fetch/pull da branch main) e reinstalar: "
-                f"{PIP} install -e <pasta-do-repositorio-pyrpa>")
+                f"Atualizar para a versão oficial: {PIP} install --upgrade {PACOTE_PYPI} "
+                f"(ou {PIP} install -e <pasta-do-repositorio-pyrpa>)")
         else:
             add("B. Framework", "pyrpa com os recursos esperados pela skill", "OK", "run, add, compile e contratos presentes")
 
@@ -345,10 +363,11 @@ def main() -> int:
     if args.projeto:
         verificar_projeto(Path(args.projeto).expanduser().resolve(), modulos)
 
+    versao_fw, _ = versao_framework()
     if args.json:
-        print(json.dumps({"python": platform.python_version(), "pyrpa": versao_pacote("pyrpa"), "itens": itens}, ensure_ascii=False, indent=2))
+        print(json.dumps({"python": platform.python_version(), "pyrpa": versao_fw, "itens": itens}, ensure_ascii=False, indent=2))
     else:
-        print(f"Python {platform.python_version()} | pyrpa {versao_pacote('pyrpa') or 'não instalado'} | {platform.system()} {platform.release()}")
+        print(f"Python {platform.python_version()} | pyrpa-framework {versao_fw or 'não instalado'} | {platform.system()} {platform.release()}")
         imprimir(itens)
     return 1 if any(i["status"] == "FALTA" for i in itens) else 0
 

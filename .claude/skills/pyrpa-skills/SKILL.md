@@ -5,7 +5,7 @@ description: Cria, altera e executa automações RPA em Python com o framework p
 
 # pyrpa-skills
 
-Versão da skill: **2.0**. Escrita sobre o pyrpa **0.1.0** (`origin/main`, commit `a47340c`: CLI com `init`, `add`, `validate`, `run`, `compile`, `info`, `doctor`).
+Versão da skill: **2.0**. Escrita sobre o **pyrpa-framework 0.1.0** (PyPI oficial / `origin/main`: Python 3.10+, CLI com `init`, `add`, `validate`, `run`, `compile`, `info`, `doctor`).
 Se o `pyrpa --version` for outro, avise o usuário antes de seguir: os nomes de comandos e contratos abaixo podem ter mudado.
 
 A skill traduz um pedido em linguagem natural ("leia as notas em PDF e mande um resumo por e-mail") em um projeto pyrpa que respeita a arquitetura do framework. **Quem define a estrutura é o framework; a skill só conduz o assistente a usá-lo corretamente.** O usuário pode ser um analista sem conhecimento de Python: fale em português simples e evite jargão (veja "Como conversar").
